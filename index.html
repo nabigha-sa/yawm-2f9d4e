@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>استبيان يوم الطالب | نابغة</title>
+<meta name="description" content="استبيان للأسرة يعرّفنا كيف يقضي ابنكم يومه بعد نابغة، وفي الجمعة والسبت.">
+<meta property="og:title" content="استبيان يوم الطالب | نابغة">
+<meta property="og:description" content="للأسرة، نحو 10 دقائق. لا توجد إجابة خاطئة.">
+<meta property="og:url" content="https://nabigha-sa.github.io/yawm-2f9d4e/">
+<meta property="og:image" content="https://nabigha-sa.github.io/yawm-2f9d4e/img/nabigha.png">
+<meta name="theme-color" content="#0F3D34">
+<link rel="icon" href="img/nabigha.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.fact{background:rgba(245,239,225,.08);border:1px solid rgba(245,239,225,.18);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.5}
+.fact b{display:block;color:var(--gold);font:800 15px var(--display);margin-bottom:2px}
+.choices.list{grid-template-columns:1fr}
+.choices.list .opt span{font-weight:500;font-family:var(--body)}
+.prog{display:flex;flex-direction:column;gap:8px}
+.prog .row{display:flex;justify-content:space-between;align-items:baseline;font:700 14px var(--display);color:var(--green)}
+.prog .row span:last-child{color:var(--muted);font-weight:600}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .3s}
+.nav{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn.ghost:hover{background:#EEF4F1}
+.hero p,.lead{text-align:justify}
+.hero p+p{margin-top:8px}
+.lead{margin:-8px 0 0;color:var(--muted);font-size:14px}
+.field .q{font:600 15px/1.6 var(--display)}
+.qn{color:var(--gold);margin-inline-end:4px}
+/* جدول العبارات: كل عبارة سطر، وتحتها الخيارات */
+.grid{display:flex;flex-direction:column;gap:12px;border-radius:14px}
+.grow{display:flex;flex-direction:column;gap:6px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.grow:last-child{border-bottom:0;padding-bottom:0}
+.grow>.r{font:500 15px/1.6 var(--body)}
+.grow.bad>.r{color:var(--error)}
+.grow .choices{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.grow .opt span{height:100%;min-height:42px;padding:6px 4px;text-align:center;align-items:center;font:600 13px/1.35 var(--display)}
+/* الترتيب بالنقر */
+.order{display:grid;gap:8px}
+.order button{appearance:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:500 15px var(--body);color:var(--ink);text-align:start;cursor:pointer}
+.order button b{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px dashed var(--line);display:grid;place-items:center;font:800 14px var(--display);color:var(--green)}
+.order button.on{border-color:var(--green);background:#EEF4F1}
+.order button.on b{background:var(--green);border:0;color:var(--gold)}
+.order button:focus-visible{outline:3px solid rgba(201,162,39,.5)}
+/* الخيار المفتوح */
+input.other{border-style:dashed}
+textarea{min-height:84px;resize:vertical;font:500 16px var(--body)}
+.three{display:grid;gap:8px}
+@media (max-width:340px){.facts{grid-template-columns:1fr}.grow .opt span{font-size:12px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><img class="sh" src="img/sahel.png" alt="مدارس الساحل الأهلية"><span class="sep"></span><img class="nb" src="img/nabigha.png" alt="نابغة"></div>
+
+  <section class="hero">
+    <div class="eyebrow">استبيان الأسرة</div>
+    <h1>يوم الطالب</h1>
+    <p>ولي الأمر الكريم، هذا الاستبيان يعرّفنا كيف يقضي ابنكم يومه بعد نابغة، وفي الجمعة والسبت. ستُستعمل إجاباتكم في تطوير برنامج نابغة وتحسينه: في بناء خطط اليوم والأسبوع، وفي متابعة ابنكم ومساعدته على تنظيم وقته، وفي التعاون معكم على ما يحتاجه. إجاباتكم لا يطّلع عليها إلا إدارة نابغة.</p>
+    <p>أجيبوا بما يحدث فعلًا لا بما تتمنونه، وإن لم يطابق خيارٌ واقعَه فاختاروا «غير ذلك» واكتبوا ما يحدث.</p>
+    <div class="facts">
+      <div class="fact"><b>نحو 10 دقائق</b>27 سؤالًا في 6 صفحات</div>
+      <div class="fact"><b>لا إجابة خاطئة</b>صدق الإجابة يساعدنا على خدمته</div>
+    </div>
+  </section>
+
+  <form id="f" class="wrap" novalidate>
+    <div class="prog" aria-live="polite"><div class="row"><span id="step_title"></span><span id="step_count"></span></div><div class="bar"><i id="bar"></i></div></div>
+    <div id="steps"></div>
+    <div class="form-err" id="ferr" role="alert"></div>
+    <div class="nav"><button class="btn ghost" id="back" type="button">السابق</button><button class="btn" id="next" type="button">التالي</button></div>
+  </form>
+
+  <section class="card done" id="done" hidden>
+    <div class="tick" aria-hidden="true">✓</div>
+    <h2>وصلت إجاباتكم، جزاكم الله خيرًا</h2>
+    <p>سجّلنا استبيان <b id="done_name"></b>.</p>
+    <button class="btn ghost" type="button" id="again">تعبئة الاستبيان لابن آخر</button>
+  </section>
+
+  <footer>مدارس الساحل الأهلية · برنامج نابغة</footer>
+</main>
+
+<script src="common.js"></script>
+<script>
+/* المرجع: «استبيان يوم الطالب – نابغة» (25 سؤالًا + مفتاح قياس)، موجّهًا للأسرة ومكيّفًا لواقع نابغة:
+   الدوام من 6:00 صباحًا إلى بعد المغرب، والفجر في البرنامج، والفطور في البرنامج، والواجبات المنزلية صفر.
+   لكل سؤال بخيارات خيار مفتوح «غير ذلك» يُكتب فيه الواقع. */
+const DRAFT = 'nabigha_yawm_draft';
+const OTHER = 'غير ذلك';
+const F4 = ['دائمًا','غالبًا','أحيانًا','نادرًا'];            // 3، 2، 1، 0 (والمعكوسة 0، 1، 2، 3)
+const HD = ['لا شيء','أقل من نصف ساعة','نصف ساعة إلى ساعة','ساعة إلى ساعتين','أكثر من ساعتين'];
+const HD_MID = [0, .25, .75, 1.5, 2.5];
+const HW = ['لا شيء','أقل من ساعتين','2 إلى 4 ساعات','4 إلى 8 ساعات','أكثر من 8 ساعات'];
+const HW_MID = [0, 1, 3, 6, 10];
+const NIGHT = ['قبل 9 مساءً','من 9 إلى 10','من 10 إلى 11','من 11 إلى 12','من 12 إلى 2 بعد منتصف الليل','بعد 2 ليلًا'];
+const NIGHT_PTS = [3, 3, 2, 1, 0, 0];
+const IND = { worship:'العبادة والانضباط', sleep:'النوم والنظام', after:'استثمار ما بعد نابغة', family:'متابعة الأسرة', screens:'ضبط الشاشات' };
+
+/* أنواع الأسئلة: one خيار واحد (pts = درجة كل خيار)، grid عبارات بخيارات، order ترتيب بالنقر، multi، text3، long.
+   ind = المؤشر الذي تدخل فيه الدرجة، rev = عبارة سلبية معكوسة، flag = علامة تُرفع لولي الأمر.
+   «غير ذلك» في one لا درجة له ولا يدخل في المؤشر. */
+const S = [
+  { title:'بيانات الطالب', lead:'', qs:[] },
+  { title:'يومه في أيام نابغة', lead:'من الأحد إلى الخميس.', qs:[
+    { id:'q1', t:'one', label:'متى ينام ابنكم غالبًا ليلة يوم نابغة؟', opts:['قبل 9 مساءً','بين 9 و10','بين 10 و11','بعد 11'], pts:[3,2,1,0], ind:'sleep', flag:{3:'ينام بعد 11 ليلًا في أيام نابغة'} },
+    { id:'q2', t:'one', label:'متى يستيقظ في أيام نابغة؟', opts:['قبل أذان الفجر بوقت كافٍ','مع أذان الفجر','قبل الخروج إلى نابغة بدقائق'], pts:[3,1.5,0], ind:'sleep' },
+    { id:'q3', t:'one', label:'من يوقظه؟', opts:['يستيقظ بنفسه','المنبه','أحد الوالدين بعد أكثر من محاولة'], pts:[3,1.5,0], ind:'sleep' },
+    { id:'q4', t:'grid', label:'بعد عودته من نابغة، كم يقضي تقريبًا في كل نشاط؟', cols:HD, rows:[
+      {r:'المذاكرة والمراجعة'}, {r:'حفظ ومراجعة القرآن'}, {r:'القراءة الحرة'}, {r:'الجوال والألعاب الإلكترونية', screen:1},
+      {r:'مشاهدة (يوتيوب، مسلسلات، مقاطع)', screen:1}, {r:'اللعب والرياضة والحركة'}, {r:'الجلوس مع الأسرة'},
+      {r:'مساعدة الأسرة في البيت'}, {r:'مع الأصحاب خارج البيت'} ] },
+    { id:'q5', t:'grid', label:'ما مدى انطباق كل عبارة على ابنكم في أيام نابغة؟', cols:F4, rows:[
+      {r:'يصلي الصلوات الخمس في وقتها', ind:'worship'}, {r:'يصلي العشاء في المسجد', ind:'worship'},
+      {r:'يقرأ ورده من القرآن', ind:'worship'}, {r:'يقول أذكار الصباح والمساء', ind:'worship'},
+      {r:'يتناول العشاء مع الأسرة'}, {r:'له جدول أو خطة ليومه', ind:'sleep'} ] } ]},
+  { title:'بعد العودة من نابغة', lead:'من وصوله البيت بعد المغرب إلى أن ينام.', qs:[
+    { id:'q6', t:'one', label:'ما أول شيء يفعله عند وصوله البيت؟', opts:['يمسك الجوال أو الجهاز','يأكل','يرتاح أو ينام','يجلس مع الأسرة','يذاكر أو يراجع'] },
+    { id:'q7', t:'order', label:'رتّبوا ما يفعله من وصوله البيت إلى نومه: انقروا أول شيء يفعله ثم الذي بعده، واتركوا ما لا يفعله.', opts:['الأكل','الراحة أو النوم','الجوال والألعاب','مراجعة ما أخذه في نابغة','الصلاة في المسجد','الجلوس مع الأسرة','الخروج مع الأصحاب'] },
+    { id:'q8', t:'one', label:'بعد نابغة، كيف ترونه غالبًا؟', opts:['نشيط ومتحمس','عادي','متعب ويحتاج راحة','متعب جدًا ولا يستطيع فعل شيء'], flag:{3:'متعب جدًا بعد نابغة غالبًا'} },
+    { id:'q9', t:'grid', label:'ما مدى انطباق كل عبارة؟', cols:F4, rows:[
+      {r:'يراجع ما حفظه أو تعلمه في نابغة في اليوم نفسه', ind:'after'}, {r:'يحضّر لليوم التالي في نابغة', ind:'after'},
+      {r:'يحكي لنا ما تعلمه في نابغة', ind:'family'}, {r:'نسأله عن يومه في نابغة', ind:'family'},
+      {r:'يتابع أحدنا حفظه ومراجعته', ind:'family'}, {r:'يضيع وقته بعد نابغة دون فائدة', ind:'after', rev:1} ] },
+    { id:'q10', t:'one', label:'من يكون معه في البيت بعد عودته من نابغة؟', opts:['الوالدان معًا','أحد الوالدين','الإخوة فقط','يكون وحده غالبًا'], pts:[3,2,1,0], ind:'family', flag:{3:'يكون وحده في البيت غالبًا'} } ]},
+  { title:'الجمعة والسبت', lead:'', qs:[
+    { id:'q11', t:'one', label:'متى ينام ليلة الجمعة غالبًا؟', opts:NIGHT, pts:NIGHT_PTS, ind:'sleep' },
+    { id:'q12', t:'one', label:'متى ينام ليلة السبت غالبًا؟', opts:NIGHT, pts:NIGHT_PTS, ind:'sleep' },
+    { id:'q13', t:'one', label:'متى يستيقظ يوم الجمعة؟', opts:['لصلاة الفجر ويبقى مستيقظًا','لصلاة الفجر ثم ينام','قبل صلاة الجمعة بوقت كافٍ','قرب صلاة الجمعة أو بعدها'], pts:[3,2,1,0], ind:'sleep' },
+    { id:'q14', t:'grid', label:'في الجمعة والسبت، أين يصلي كل صلاة غالبًا؟', cols:['في المسجد','في البيت','يتفاوت'], rows:[
+      {r:'الفجر'}, {r:'الظهر (يوم السبت)'}, {r:'العصر'}, {r:'المغرب'}, {r:'العشاء'} ] },
+    { id:'q15', t:'grid', label:'في الجمعة والسبت، ما مدى انطباق كل عبارة؟', cols:F4, rows:[
+      {r:'يصلي الفجر في وقته', ind:'worship'}, {r:'يغتسل ويتهيأ لصلاة الجمعة', ind:'worship'}, {r:'يذهب إلى الجمعة مبكرًا', ind:'worship'},
+      {r:'يقرأ سورة الكهف', ind:'worship'}, {r:'يزور الأقارب أو يحضر اجتماع العائلة', ind:'worship'} ] },
+    { id:'q16', t:'grid', label:'كم يقضي تقريبًا في كل نشاط خلال يومي الجمعة والسبت معًا؟', cols:HW, rows:[
+      {r:'الجوال والألعاب الإلكترونية', screen:1}, {r:'المشاهدة (يوتيوب، مسلسلات، مقاطع)', screen:1}, {r:'مراجعة القرآن'},
+      {r:'المذاكرة'}, {r:'القراءة الحرة'}, {r:'الرياضة واللعب الحركي'}, {r:'مع الأسرة والأقارب'}, {r:'مع الأصحاب'},
+      {r:'الخروج (بحر، مطعم، سوق، استراحة)'}, {r:'هواية أو مهارة يتعلمها'}, {r:'النوم في النهار'} ] },
+    { id:'q17', t:'one', label:'من يحدد كيف يقضي الجمعة والسبت؟', opts:['هو وحده','نحن','نتفق معه','لا أحد، يمضي اليوم كما يأتي'], pts:[1,2,3,0], ind:'family' },
+    { id:'q18', t:'one', label:'في نهاية يوم السبت، كيف ترون إجازته غالبًا؟', opts:['استفاد واستمتع','استمتع لكن لم ينجز شيئًا','ضاعت دون فائدة ولا متعة'] },
+    { id:'q19', t:'one', label:'هل يكون جاهزًا ليوم الأحد في نابغة (نوم مبكر ليلة الأحد، وحفظ مراجَع)؟', opts:F4, pts:[3,2,1,0], ind:'sleep' } ]},
+  { title:'الأجهزة والشاشات', lead:'', qs:[
+    { id:'q20', t:'multi', label:'ما الأجهزة التي يستخدمها؟ (اختاروا كل ما ينطبق)', opts:['جوال خاص به','جوال أحد الوالدين','آيباد أو جهاز لوحي','بلايستيشن أو جهاز ألعاب','كمبيوتر','التلفزيون','لا يستخدم أي جهاز'] },
+    { id:'q21', t:'text3', label:'ما أكثر ثلاثة أشياء يفعلها على الأجهزة؟ (اكتبوا أسماء الألعاب والتطبيقات والقنوات)' },
+    { id:'q22', t:'grid', label:'ما مدى انطباق كل عبارة؟', cols:F4, rows:[
+      {r:'له وقت محدد للأجهزة يلتزم به', ind:'screens'}, {r:'نعرف ماذا يشاهد ويلعب', ind:['screens','family']},
+      {r:'يستخدم الجهاز في غرفته والباب مغلق', ind:'screens', rev:1}, {r:'يستخدم الجهاز قبل النوم مباشرة', ind:'screens', rev:1},
+      {r:'يؤخر الصلاة بسبب الجهاز', ind:'screens', rev:1}, {r:'يتضايق أو يغضب إذا أُخذ منه الجهاز', ind:'screens', rev:1},
+      {r:'يلعب أو يتحدث مع أشخاص لا يعرفهم', ind:'screens', rev:1, flag:'يلعب أو يتحدث مع غرباء على الأجهزة'},
+      {r:'يتعلم شيئًا مفيدًا من الجهاز', ind:'screens'} ] } ]},
+  { title:'بكلماتكم', lead:'اكتبوا ما تشاؤون، وهذه الصفحة اختيارية.', qs:[
+    { id:'q23', t:'long', label:'ما أكثر شيء يحب ابنكم فعله في وقت فراغه؟' },
+    { id:'q24', t:'long', label:'ما الشيء الذي يتمنى أن يتعلمه أو يفعله ولا يجد له وقتًا أو من يساعده؟' },
+    { id:'q25', t:'long', label:'ما أكثر شيء يضيّع وقته؟' },
+    { id:'q26', t:'long', label:'لو غيّرتم شيئًا واحدًا في يومه، ماذا يكون؟' },
+    { id:'q27', t:'long', label:'كيف نستطيع في نابغة أن نساعدكم في تنظيم وقته؟' } ]},
+];
+const ALL = S.flatMap(s => s.qs);
+const GRADES = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
+// طلاب نابغة الحاليون (قائمة المدير العام 2026-12-07)؛ «غير ذلك» لمن لم يُذكر
+const STUDENTS = ['صالح المنجد','إبراهيم المنجد','يوسف المنجد','مازن السميري','أنس شادي','عمار شادي','أحمد شادي','عبدالملك عسيري','سلمان عسيري','أحمد القادري','أسامة باماخش','عبدالرحمن المطيري','إسماعيل الجلاد','عمار باسعيد','حسين فته','عبدالرحمن الجهني'];
+const FILLERS = ['الأب','الأم','الأب والأم معًا'];
+const ONES = ALL.filter(q => q.t === 'one').map(q => [q.id, q.opts.length]).concat([['filler', FILLERS.length], ['student', STUDENTS.length]]);
+
+const $ = id => document.getElementById(id), f = $('f');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num = id => id.slice(1);
+const order = {};   // q7: ترتيب النقر
+let step = 0;
+
+/* ---------- البناء ---------- */
+const radios = (name, items, cls, style) => `<div class="choices ${cls || ''}" role="radiogroup"${style ? ` style="${style}"` : ''}>${items.map((t, j) =>
+  `<label class="opt"><input type="radio" name="${name}" value="${j}"><span>${esc(t)}</span></label>`).join('')}</div>`;
+// خيار واحد + «غير ذلك» يُظهر خانة كتابة
+const oneWithOther = (id, opts, cls = 'list', ph = 'اكتبوا ما يحدث فعلًا') => radios(id, opts.concat(OTHER), cls) +
+  `<input id="${id}_o" class="other" type="text" placeholder="${ph}" hidden>`;
+// خانة «غير ذلك» الظاهرة دائمًا تحت الجداول والترتيب والاختيار المتعدد
+const otherBox = id => `<input id="${id}_o" class="other" type="text" placeholder="غير ذلك: اكتبوا ما يحدث فعلًا (اختياري)">`;
+
+function infoHtml() {
+  return `
+    <div class="field" data-q="student"><span class="lbl">اسم الطالب<span class="req">*</span></span>
+      <select id="student" name="student"><option value="">اختاروا اسم الطالب</option>${STUDENTS.concat(OTHER).map((n, j) => `<option value="${j}">${esc(n)}</option>`).join('')}</select>
+      <input id="student_o" class="other" type="text" placeholder="اكتبوا اسم الطالب واسم العائلة" hidden><span class="err">اختاروا اسم الطالب، وإن اخترتم «غير ذلك» فاكتبوه.</span></div>
+    <div class="field"><span class="lbl">صفّه<span class="req">*</span></span>
+      ${radios('grade', GRADES, 'grades')}<span class="err">اختاروا الصف.</span></div>
+    <div class="field" data-q="filler"><span class="lbl">من يعبّئ الاستبيان؟<span class="req">*</span></span>
+      ${oneWithOther('filler', FILLERS)}<span class="err">اختاروا، وإن اخترتم «غير ذلك» فاكتبوه.</span></div>`;
+}
+
+function qHtml(q) {
+  const lbl = (opt) => `<span class="lbl q"><span class="qn">${num(q.id)}.</span>${esc(q.label)}${opt ? '' : '<span class="req">*</span>'}</span>`;
+  if (q.t === 'one') return `<div class="field" data-q="${q.id}">${lbl()}${oneWithOther(q.id, q.opts)}<span class="err">اختاروا إجابة، وإن اخترتم «غير ذلك» فاكتبوه.</span></div>`;
+  if (q.t === 'grid') return `<div class="field" data-q="${q.id}">${lbl()}<div class="grid">${q.rows.map((row, i) =>
+      `<div class="grow" data-row="${q.id}_${i}"><span class="r">${esc(row.r)}</span>${radios(q.id + '_' + i, q.cols, '', '--n:' + (q.cols.length > 4 ? 3 : q.cols.length))}</div>`).join('')}</div>
+      ${otherBox(q.id)}<span class="err">أجيبوا عن كل العبارات المعلَّمة بالأحمر.</span></div>`;
+  if (q.t === 'order') return `<div class="field" data-q="${q.id}">${lbl()}<div class="order">${q.opts.map((o, j) =>
+      `<button type="button" data-o="${q.id}" data-j="${j}"><b></b>${esc(o)}</button>`).join('')}</div>${otherBox(q.id)}<span class="err">انقروا شيئًا واحدًا على الأقل، أو اكتبوا ما يحدث.</span></div>`;
+  if (q.t === 'multi') return `<div class="field" data-q="${q.id}">${lbl(1)}<div class="choices list">${q.opts.map((o, j) =>
+      `<label class="opt"><input type="checkbox" name="${q.id}" value="${j}"><span>${esc(o)}</span></label>`).join('')}</div>${otherBox(q.id)}</div>`;
+  if (q.t === 'text3') return `<div class="field">${lbl(1)}<div class="three">${[1,2,3].map(k =>
+      `<input id="${q.id}_${k}" type="text" placeholder="${k}.">`).join('')}</div></div>`;
+  return `<div class="field">${lbl(1)}<textarea id="${q.id}"></textarea></div>`;
+}
+
+$('steps').innerHTML = S.map((s, i) => `
+  <section class="card" data-step="${i}" ${i ? 'hidden' : ''}>
+    <h2><span class="n">${'١٢٣٤٥٦'[i]}</span>${s.title}</h2>
+    ${s.lead ? `<p class="lead">${s.lead}</p>` : ''}
+    ${i === 0 ? infoHtml() : s.qs.map(qHtml).join('')}
+  </section>`).join('');
+
+/* الترتيب بالنقر: نقرة تضيف الرقم التالي، ونقرة على المرقَّم تزيله ويعاد الترقيم */
+function paintOrder(id) {
+  f.querySelectorAll(`[data-o="${id}"]`).forEach(b => {
+    const k = (order[id] || []).indexOf(+b.dataset.j);
+    b.classList.toggle('on', k > -1); b.querySelector('b').textContent = k > -1 ? k + 1 : '';
+    b.setAttribute('aria-pressed', k > -1);
+  });
+}
+f.addEventListener('click', e => {
+  const b = e.target.closest('[data-o]'); if (!b) return;
+  const id = b.dataset.o, j = +b.dataset.j, a = order[id] = order[id] || [];
+  const k = a.indexOf(j); k > -1 ? a.splice(k, 1) : a.push(j);
+  paintOrder(id); b.closest('.field').classList.remove('bad'); saveDraft();
+});
+
+/* ---------- قراءة الإجابات ---------- */
+const picked = name => {
+  const sel = f.querySelector(`select[name="${name}"]`); if (sel) return sel.value === '' ? -1 : +sel.value;
+  const r = f.querySelector(`input[name="${name}"]:checked`); return r ? +r.value : -1;
+};
+const otherText = id => { const el = $(id + '_o'); return el ? el.value.trim().replace(/\s+/g, ' ') : ''; };
+// يُظهر خانة «غير ذلك» لمن اختارها فقط
+function syncOther() { ONES.forEach(([id, n]) => { $(id + '_o').hidden = picked(id) !== n; }); }
+const oneOk = (id, n) => { const j = picked(id); return j > -1 && (j < n || !!otherText(id)); };
+
+function validate(i) {
+  let ok = true;
+  const chk = (el, good) => { ok = mark(el, good) && ok; };
+  if (i === 0) {
+    chk(f.querySelector('[data-q=student]'), oneOk('student', STUDENTS.length));
+    chk(f.querySelector('[name=grade]'), picked('grade') > -1);
+    chk(f.querySelector('[data-q=filler]'), oneOk('filler', FILLERS.length));
+    return ok;
+  }
+  S[i].qs.forEach(q => {
+    const box = f.querySelector(`[data-q="${q.id}"]`);
+    if (q.t === 'one') chk(box, oneOk(q.id, q.opts.length));
+    if (q.t === 'order') chk(box, (order[q.id] || []).length > 0 || !!otherText(q.id));
+    if (q.t === 'grid') {
+      let all = true;
+      q.rows.forEach((_, r) => { const has = picked(q.id + '_' + r) > -1; all = all && has; f.querySelector(`[data-row="${q.id}_${r}"]`).classList.toggle('bad', !has); });
+      chk(box, all);
+    }
+  });
+  return ok;
+}
+
+/* ---------- مفتاح القياس: خمسة مؤشرات من 0 إلى 100، وعلامات تُرفع لولي الأمر ---------- */
+function evaluate() {
+  const sum = {}, max = {}, flags = [];
+  const add = (ind, pts) => [].concat(ind).forEach(k => { sum[k] = (sum[k] || 0) + pts; max[k] = (max[k] || 0) + 3; });
+  ALL.forEach(q => {
+    if (q.t === 'one') {
+      const j = picked(q.id);
+      if (q.ind && j < q.opts.length) add(q.ind, q.pts[j]);
+      if (q.flag && q.flag[j]) flags.push(q.flag[j]);
+    }
+    if (q.t === 'grid') q.rows.forEach((row, r) => {
+      const j = picked(q.id + '_' + r);
+      if (row.ind) add(row.ind, row.rev ? j : 3 - j);
+      if (row.flag && j < 3) flags.push(row.flag + ' (' + F4[j] + ')');
+    });
+  });
+  // الشاشات بالساعات: أكثر من ساعتين في مساء يوم نابغة، أو أكثر من 8 في الجمعة والسبت
+  const screens = (id, mid) => ALL.find(q => q.id === id).rows.reduce((t, row, r) => t + (row.screen ? mid[picked(id + '_' + r)] : 0), 0);
+  if (screens('q4', HD_MID) > 2) flags.push('الشاشات أكثر من ساعتين في مساء يوم نابغة');
+  if (screens('q16', HW_MID) > 8) flags.push('الشاشات أكثر من 8 ساعات في الجمعة والسبت');
+  const out = {};
+  Object.keys(IND).forEach(k => {
+    const v = Math.round(sum[k] / max[k] * 100);
+    out[k] = v + ' · ' + (v >= 70 ? 'وضع جيد' : v >= 40 ? 'يحتاج متابعة' : 'يحتاج تدخلًا');
+  });
+  return { ind: out, flags };
+}
+
+function record() {
+  const v = id => $(id).value.trim().replace(/\s+/g, ' ');
+  const one = (id, opts) => { const j = picked(id); return j < opts.length ? opts[j] : OTHER + ': ' + otherText(id); };
+  const withOther = (id, a) => { const o = otherText(id); return o ? (a ? a + ' | ' : '') + OTHER + ': ' + o : a; };
+  const r = evaluate();
+  const d = {
+    student_name: picked('student') < STUDENTS.length ? STUDENTS[picked('student')] : otherText('student') + ' (غير مدرج)', grade: GRADES[picked('grade')], filler: one('filler', FILLERS),
+    i_worship: r.ind.worship, i_sleep: r.ind.sleep, i_after: r.ind.after, i_family: r.ind.family, i_screens: r.ind.screens,
+    flags: r.flags.join(' | ') || '—'
+  };
+  ALL.forEach(q => {
+    let a = '';
+    if (q.t === 'one') a = one(q.id, q.opts);
+    if (q.t === 'grid') a = withOther(q.id, q.rows.map((row, r) => row.r + ': ' + q.cols[picked(q.id + '_' + r)]).join(' | '));
+    if (q.t === 'order') a = withOther(q.id, (order[q.id] || []).map((j, k) => (k + 1) + '. ' + q.opts[j]).join('، '));
+    if (q.t === 'multi') a = withOther(q.id, [...f.querySelectorAll(`[name="${q.id}"]:checked`)].map(i => q.opts[+i.value]).join('، '));
+    if (q.t === 'text3') a = [1,2,3].map(k => v(q.id + '_' + k)).filter(Boolean).join(' | ');
+    if (q.t === 'long') a = v(q.id);
+    d[q.id] = a;
+  });
+  return d;
+}
+
+/* ---------- المسودة: تُحفظ في الجهاز حتى الإرسال ---------- */
+function saveDraft() {
+  const vals = {}, checks = [];
+  f.querySelectorAll('input[type=text],textarea,select').forEach(i => vals[i.id] = i.value);
+  f.querySelectorAll('input:checked').forEach(i => checks.push(i.name + '=' + i.value));
+  try { localStorage.setItem(DRAFT, JSON.stringify({ vals, checks, order, step })); } catch (e) {}
+}
+function loadDraft() {
+  let d = null; try { d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); } catch (e) {}
+  if (!d) return;
+  Object.keys(d.vals || {}).forEach(id => { if ($(id)) $(id).value = d.vals[id]; });
+  (d.checks || []).forEach(c => { const [n, val] = c.split('='); const el = f.querySelector(`[name="${n}"][value="${val}"]`); if (el) el.checked = true; });
+  Object.assign(order, d.order || {}); Object.keys(order).forEach(paintOrder);
+  syncOther();
+  show(Math.min(d.step || 0, S.length - 1), false);
+}
+function clearDraft() { try { localStorage.removeItem(DRAFT); } catch (e) {} }
+
+/* ---------- التنقل ---------- */
+function show(i, scroll = true) {
+  step = i;
+  f.querySelectorAll('[data-step]').forEach(s => s.hidden = +s.dataset.step !== i);
+  $('step_title').textContent = S[i].title;
+  $('step_count').textContent = 'الصفحة ' + (i + 1) + ' من ' + S.length;
+  $('bar').style.width = ((i + 1) / S.length * 100) + '%';
+  $('back').hidden = i === 0;
+  f.querySelector('.nav').style.gridTemplateColumns = i === 0 ? '1fr' : '1fr 2fr';
+  $('next').textContent = i === S.length - 1 ? 'إرسال' : 'التالي';
+  $('ferr').classList.remove('show');
+  if (scroll) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+$('back').addEventListener('click', () => { show(step - 1); saveDraft(); });
+$('next').addEventListener('click', async () => {
+  if (!validate(step)) { const b = f.querySelector('[data-step]:not([hidden]) .bad'); b && b.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (step < S.length - 1) { show(step + 1); saveDraft(); return; }
+  const go = $('next'); go.disabled = true; go.textContent = 'جارٍ الإرسال…';
+  try {
+    const d = record();
+    await send('yawm', d);
+    clearDraft();
+    $('done_name').textContent = d.student_name;
+    f.hidden = true; $('done').hidden = false;
+    $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } catch (err) {
+    $('ferr').textContent = 'تعذّر الإرسال. تأكدوا من اتصال الإنترنت ثم اضغطوا «إرسال» مرة أخرى. إجاباتكم محفوظة.';
+    $('ferr').classList.add('show');
+  } finally { go.disabled = false; go.textContent = step === S.length - 1 ? 'إرسال' : 'التالي'; }
+});
+
+f.addEventListener('change', e => {
+  mark(e.target, true);
+  const row = e.target.closest('.grow'); if (row) row.classList.remove('bad');
+  const box = e.target.closest('[data-q]'); if (box && !box.querySelector('.grow.bad')) box.classList.remove('bad');
+  if (e.target.type === 'radio' || e.target.tagName === 'SELECT') {
+    syncOther();
+    const o = $(e.target.name + '_o'); if (o && !o.hidden && e.target.value == ONES.find(x => x[0] === e.target.name)[1]) o.focus();
+  }
+  saveDraft();
+});
+f.addEventListener('input', e => { const fl = e.target.closest('.field'); if (fl) fl.classList.remove('bad'); saveDraft(); });
+
+// ابن آخر على الجهاز نفسه: يُمسح كل شيء
+$('again').addEventListener('click', () => {
+  f.reset(); Object.keys(order).forEach(k => { delete order[k]; paintOrder(k); });
+  f.querySelectorAll('.bad').forEach(el => el.classList.remove('bad'));
+  syncOther();
+  $('done').hidden = true; f.hidden = false; clearDraft();
+  show(0);
+});
+
+syncOther();
+show(0, false);
+loadDraft();
+</script>
+</body>
+</html>
