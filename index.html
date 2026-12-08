@@ -96,9 +96,9 @@ textarea{min-height:84px;resize:vertical;font:500 16px var(--body)}
 /* المرجع: «استبيان يوم الطالب – نابغة» (25 سؤالًا + مفتاح قياس)، موجّهًا للأسرة ومكيّفًا لواقع نابغة:
    الدوام من 6:00 صباحًا إلى بعد المغرب، والفجر في البرنامج، والفطور في البرنامج، والواجبات المنزلية صفر.
    لكل سؤال بخيارات خيار مفتوح «غير ذلك» يُكتب فيه الواقع. */
-// v2: 37 سؤالًا في 7 صفحات؛ مسودة النسخة القديمة (6 صفحات) لا تُحمَّل لأن ترتيب صفحاتها مختلف
-const DRAFT = 'nabigha_yawm_draft_v2';
-try { localStorage.removeItem('nabigha_yawm_draft'); } catch (e) {}
+// v3: الصف من الأول إلى السادس؛ مسودات النسخ السابقة لا تُحمَّل لأن معنى خياراتها مختلف
+const DRAFT = 'nabigha_yawm_draft_v3';
+try { ['nabigha_yawm_draft', 'nabigha_yawm_draft_v2'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
 const OTHER = 'غير ذلك';
 const F5 = ['دائمًا','غالبًا','أحيانًا','نادرًا','أبدًا'];   // 4، 3، 2، 1، 0 (والمعكوسة بالعكس)
 const HD = ['لا شيء','أقل من نصف ساعة','نصف ساعة إلى ساعة','ساعة إلى ساعتين','أكثر من ساعتين'];
@@ -187,8 +187,7 @@ const S = [
     { id:'q27', t:'long', label:'كيف نستطيع في نابغة أن نساعدكم في تنظيم وقته؟' } ]},
 ];
 const ALL = S.flatMap(s => s.qs);
-// المرحلة لا الصف: في بعض الصفوف طالب أو اثنان فيدل الصف عليه، والاستبيان بلا اسم
-const GRADES = ['الصفوف الأولية (الأول إلى الثالث)','الصفوف العليا (الرابع إلى السادس)'];
+const GRADES = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
 const FILLERS = ['الأب','الأم','الأب والأم معًا'];
 const ONES = ALL.filter(q => q.t === 'one').map(q => [q.id, q.opts.length]).concat([['filler', FILLERS.length]],
   ALL.filter(q => q.t === 'diary').flatMap(q => q.rows.map((_, i) => [q.id + '_' + i, q.opts.length])));
@@ -211,8 +210,8 @@ const otherBox = id => `<input id="${id}_o" class="other" type="text" placeholde
 
 function infoHtml() {
   return `
-    <div class="field"><span class="lbl">في أي مرحلة ابنكم؟<span class="req">*</span></span>
-      ${radios('grade', GRADES, 'list')}<span class="err">اختاروا المرحلة.</span></div>
+    <div class="field"><span class="lbl">في أي صف ابنكم؟<span class="req">*</span></span>
+      ${radios('grade', GRADES, 'grades')}<span class="err">اختاروا الصف.</span></div>
     <div class="field" data-q="filler"><span class="lbl">من يعبّئ الاستبيان؟<span class="req">*</span></span>
       ${oneWithOther('filler', FILLERS)}<span class="err">اختاروا، وإن اخترتم «غير ذلك» فاكتبوه.</span></div>`;
 }
