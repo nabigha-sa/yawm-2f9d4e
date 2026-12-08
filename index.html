@@ -96,7 +96,9 @@ textarea{min-height:84px;resize:vertical;font:500 16px var(--body)}
 /* المرجع: «استبيان يوم الطالب – نابغة» (25 سؤالًا + مفتاح قياس)، موجّهًا للأسرة ومكيّفًا لواقع نابغة:
    الدوام من 6:00 صباحًا إلى بعد المغرب، والفجر في البرنامج، والفطور في البرنامج، والواجبات المنزلية صفر.
    لكل سؤال بخيارات خيار مفتوح «غير ذلك» يُكتب فيه الواقع. */
-const DRAFT = 'nabigha_yawm_draft';
+// v2: 37 سؤالًا في 7 صفحات؛ مسودة النسخة القديمة (6 صفحات) لا تُحمَّل لأن ترتيب صفحاتها مختلف
+const DRAFT = 'nabigha_yawm_draft_v2';
+try { localStorage.removeItem('nabigha_yawm_draft'); } catch (e) {}
 const OTHER = 'غير ذلك';
 const F5 = ['دائمًا','غالبًا','أحيانًا','نادرًا','أبدًا'];   // 4، 3، 2، 1، 0 (والمعكوسة بالعكس)
 const HD = ['لا شيء','أقل من نصف ساعة','نصف ساعة إلى ساعة','ساعة إلى ساعتين','أكثر من ساعتين'];
@@ -381,6 +383,9 @@ $('back').addEventListener('click', () => { show(step - 1); saveDraft(); });
 $('next').addEventListener('click', async () => {
   if (!validate(step)) { const b = f.querySelector('[data-step]:not([hidden]) .bad'); b && b.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   if (step < S.length - 1) { show(step + 1); saveDraft(); return; }
+  // قبل الإرسال: كل الصفحات، لا الأخيرة وحدها (مسودة أو رجوع قد يتجاوز صفحة ناقصة)
+  const missed = S.findIndex((_, i) => !validate(i));
+  if (missed > -1) { show(missed); const b = f.querySelector('[data-step]:not([hidden]) .bad'); b && b.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   const go = $('next'); go.disabled = true; go.textContent = 'جارٍ الإرسال…';
   try {
     const d = record();
