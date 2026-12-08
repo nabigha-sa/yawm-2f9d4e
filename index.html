@@ -64,11 +64,12 @@ textarea{min-height:84px;resize:vertical;font:500 16px var(--body)}
   <section class="hero">
     <div class="eyebrow">استبيان الأسرة</div>
     <h1>يوم الطالب</h1>
-    <p>ولي الأمر الكريم، هذا الاستبيان يعرّفنا كيف يقضي ابنكم يومه بعد نابغة، وفي الجمعة والسبت. ستُستعمل إجاباتكم في تطوير برنامج نابغة وتحسينه: في بناء خطط اليوم والأسبوع، وفي متابعة ابنكم ومساعدته على تنظيم وقته، وفي التعاون معكم على ما يحتاجه. إجاباتكم لا يطّلع عليها إلا إدارة نابغة.</p>
-    <p>أجيبوا بما يحدث فعلًا لا بما تتمنونه، وإن لم يطابق خيارٌ واقعَه فاختاروا «غير ذلك» واكتبوا ما يحدث.</p>
+    <p>ولي الأمر الكريم، هذا الاستبيان يعرّفنا كيف يقضي طلاب نابغة يومهم بعد البرنامج، وفي الجمعة والسبت. وهدفه تطويري: ستُستعمل إجاباتكم في تطوير برنامج نابغة وتحسينه، في بناء خطط اليوم والأسبوع، وفي معرفة ما يحتاجه أبناؤنا لتنظيم أوقاتهم، وفي التعاون معكم على ذلك.</p>
+    <p><b>الاستبيان بلا اسم</b>: لا نسأل عن اسم الطالب ولا اسم ولي الأمر، ولا نعرف من أجاب. فنرجو أن تكونوا صريحين، وأن تجيبوا بما يحدث فعلًا لا بما تتمنونه؛ فصراحتكم أكبر عون لنا على تطوير البرنامج.</p>
+    <p>وإن لم يطابق خيارٌ واقعَ ابنكم فاختاروا «غير ذلك» واكتبوا ما يحدث.</p>
     <div class="facts">
       <div class="fact"><b>نحو 10 دقائق</b>27 سؤالًا في 6 صفحات</div>
-      <div class="fact"><b>لا إجابة خاطئة</b>صدق الإجابة يساعدنا على خدمته</div>
+      <div class="fact"><b>بلا اسم</b>لا نعرف من أجاب، فكونوا صريحين</div>
     </div>
   </section>
 
@@ -82,7 +83,7 @@ textarea{min-height:84px;resize:vertical;font:500 16px var(--body)}
   <section class="card done" id="done" hidden>
     <div class="tick" aria-hidden="true">✓</div>
     <h2>وصلت إجاباتكم، جزاكم الله خيرًا</h2>
-    <p>سجّلنا استبيان <b id="done_name"></b>.</p>
+    <p>شكرًا لصراحتكم؛ ستُعيننا إجاباتكم على تطوير البرنامج.</p>
     <button class="btn ghost" type="button" id="again">تعبئة الاستبيان لابن آخر</button>
   </section>
 
@@ -166,9 +167,8 @@ const S = [
 const ALL = S.flatMap(s => s.qs);
 const GRADES = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
 // طلاب نابغة الحاليون (قائمة المدير العام 2026-12-07)؛ «غير ذلك» لمن لم يُذكر
-const STUDENTS = ['صالح المنجد','إبراهيم المنجد','يوسف المنجد','مازن السميري','أنس شادي','عمار شادي','أحمد شادي','عبدالملك عسيري','سلمان عسيري','أحمد القادري','أسامة باماخش','عبدالرحمن المطيري','إسماعيل الجلاد','عمار باسعيد','حسين فته','عبدالرحمن الجهني'];
 const FILLERS = ['الأب','الأم','الأب والأم معًا'];
-const ONES = ALL.filter(q => q.t === 'one').map(q => [q.id, q.opts.length]).concat([['filler', FILLERS.length], ['student', STUDENTS.length]]);
+const ONES = ALL.filter(q => q.t === 'one').map(q => [q.id, q.opts.length]).concat([['filler', FILLERS.length]]);
 
 const $ = id => document.getElementById(id), f = $('f');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -187,9 +187,6 @@ const otherBox = id => `<input id="${id}_o" class="other" type="text" placeholde
 
 function infoHtml() {
   return `
-    <div class="field" data-q="student"><span class="lbl">اسم الطالب<span class="req">*</span></span>
-      <select id="student" name="student"><option value="">اختاروا اسم الطالب</option>${STUDENTS.concat(OTHER).map((n, j) => `<option value="${j}">${esc(n)}</option>`).join('')}</select>
-      <input id="student_o" class="other" type="text" placeholder="اكتبوا اسم الطالب واسم العائلة" hidden><span class="err">اختاروا اسم الطالب، وإن اخترتم «غير ذلك» فاكتبوه.</span></div>
     <div class="field"><span class="lbl">صفّه<span class="req">*</span></span>
       ${radios('grade', GRADES, 'grades')}<span class="err">اختاروا الصف.</span></div>
     <div class="field" data-q="filler"><span class="lbl">من يعبّئ الاستبيان؟<span class="req">*</span></span>
@@ -247,7 +244,6 @@ function validate(i) {
   let ok = true;
   const chk = (el, good) => { ok = mark(el, good) && ok; };
   if (i === 0) {
-    chk(f.querySelector('[data-q=student]'), oneOk('student', STUDENTS.length));
     chk(f.querySelector('[name=grade]'), picked('grade') > -1);
     chk(f.querySelector('[data-q=filler]'), oneOk('filler', FILLERS.length));
     return ok;
@@ -300,7 +296,7 @@ function record() {
   const withOther = (id, a) => { const o = otherText(id); return o ? (a ? a + ' | ' : '') + OTHER + ': ' + o : a; };
   const r = evaluate();
   const d = {
-    student_name: picked('student') < STUDENTS.length ? STUDENTS[picked('student')] : otherText('student') + ' (غير مدرج)', grade: GRADES[picked('grade')], filler: one('filler', FILLERS),
+    grade: GRADES[picked('grade')], filler: one('filler', FILLERS),
     i_worship: r.ind.worship, i_sleep: r.ind.sleep, i_after: r.ind.after, i_family: r.ind.family, i_screens: r.ind.screens,
     flags: r.flags.join(' | ') || '—'
   };
@@ -358,7 +354,6 @@ $('next').addEventListener('click', async () => {
     const d = record();
     await send('yawm', d);
     clearDraft();
-    $('done_name').textContent = d.student_name;
     f.hidden = true; $('done').hidden = false;
     $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
   } catch (err) {
